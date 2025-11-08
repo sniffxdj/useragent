@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UserAgent 提取工具</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { 
+            min-height: 100vh; 
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 20px;
+        }
+        .container {
+            width: 100%;
+            max-width: 850px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #2d3748;
+            margin-bottom: 25px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .ua-wrapper {
+            position: relative;
+            padding: 3px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            background: linear-gradient(
+                45deg, 
+                #ff0000, #ff9900, #ffff00, 
+                #33cc33, #3399ff, #cc33ff, 
+                #ff3399, #ff0000
+            );
+            background-size: 400% 400%;
+            animation: gradientRotate 5s linear infinite;
+        }
+        @keyframes gradientRotate {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+        #ua-box {
+            width: 100%;
+            height: 120px;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #f8fafc;
+            color: #4a5568;
+            font-size: 14px;
+            line-height: 1.6;
+            resize: none;
+            outline: none;
+        }
+        #copy-btn {
+            width: 100%;
+            padding: 14px;
+            background: #4f46e5;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+        #copy-btn:hover {
+            background: #4338ca;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.4);
+        }
+        #copy-btn:active {
+            transform: translateY(0);
+        }
+        #tip {
+            text-align: center;
+            margin-top: 15px;
+            color: #10b981;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>UA信息</h2>
+        <div class="ua-wrapper">
+            <textarea id="ua-box" readonly></textarea>
+        </div>
+        <button id="copy-btn">复制</button>
+        <p id="tip">复制成功！已存入剪贴板</p>
+    </div>
+
+    <script>
+        const uaBox = document.getElementById('ua-box');
+        uaBox.value = navigator.userAgent;
+        const copyBtn = document.getElementById('copy-btn');
+        const tip = document.getElementById('tip');
+        copyBtn.addEventListener('click', async () => {
+            await navigator.clipboard.writeText(uaBox.value);
+            tip.style.opacity = 1;
+            setTimeout(() => tip.style.opacity = 0, 2000);
+        });
+    </script>
+</body>
+</html>
